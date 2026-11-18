@@ -6,8 +6,14 @@ from cra_state_ledger.domain import CaseType, Reportability, make_case, make_pro
 
 def build_case(case_type: CaseType, reportability: Reportability):
     product = make_product("Test product")
-    return make_case(product.id, case_type, "Test incident", "",
+    case = make_case(product.id, case_type, "Test incident", "",
                      datetime(2026, 1, 10, 12, tzinfo=timezone.utc))
+    if reportability is not Reportability.NOT_ASSESSED:
+        case.reportability = reportability
+        case.assessed_at = datetime(2026, 1, 10, 12, tzinfo=timezone.utc)
+        case.assessed_by = "Test reviewer"
+        case.assessment_reason = "Test fixture decision"
+    return case
 
 
 def test_reportable_case_has_24h_and_72h_deadlines() -> None:
