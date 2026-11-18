@@ -19,7 +19,7 @@ class Deadline:
 
     def status_at(self, now: datetime) -> str:
         if self.submitted_at is not None:
-            return "submitted"
+            return "submitted-late" if self.submitted_at > self.due_at else "submitted"
         if now > self.due_at:
             return "overdue"
         if self.due_at - now <= timedelta(hours=24):
