@@ -207,7 +207,7 @@ def _handle(args: argparse.Namespace) -> int:
             updated.events = list(case.events)
             _add_event(updated, "obligation-submitted", args.by,
                        {"obligation": args.obligation,
-                        "submitted_at": submitted_at.isoformat()}, submitted_at)
+                        "submitted_at": submitted_at.isoformat()})
             store.update_case(updated)
             print(f"Submission recorded: {args.obligation} at {submitted_at.isoformat()}")
             return 0
@@ -220,7 +220,7 @@ def _handle(args: argparse.Namespace) -> int:
             updated = replace(case, corrective_measure_available_at=available_at)
             updated.events = list(case.events)
             _add_event(updated, "corrective-measure-available", args.by,
-                       {"available_at": available_at.isoformat()}, available_at)
+                       {"available_at": available_at.isoformat()})
             store.update_case(updated)
             print(f"Corrective measure recorded at {available_at.isoformat()}")
             return 0
