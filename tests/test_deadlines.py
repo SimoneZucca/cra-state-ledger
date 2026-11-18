@@ -76,9 +76,11 @@ def test_deadline_status_is_deterministic() -> None:
 
 def test_submitted_deadline_reports_submitted_status() -> None:
     case = build_case(CaseType.ACTIVELY_EXPLOITED_VULNERABILITY, Reportability.REPORTABLE)
-    case.reportability = Reportability.REPORTABLE
-    case.assessed_at = datetime.now(timezone.utc)
-    case.assessed_by = "Tester"
-    case.assessment_reason = "Test decision"
     case.early_warning_submitted_at = case.aware_at + timedelta(hours=2)
     assert compute_deadlines(case)[0].status_at(datetime.now(timezone.utc)) == "submitted"
+
+
+def test_late_submission_is_marked_separately() -> None:
+    case = build_case(CaseType.ACTIVELY_EXPLOITED_VULNERABILITY, Reportability.REPORTABLE)
+    case.early_warning_submitted_at = case.aware_at + timedelta(hours=25)
+    assert compute_deadlines(case)[0].status_at(datetime.now(timezone.utc)) == "submitted-late"
