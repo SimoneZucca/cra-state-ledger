@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-state-ledger.local/schemas/case-store.schema.json",
+  "title": "CRA State Ledger Store",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "products", "cases"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "products": { "type": "array", "items": { "$ref": "#/$defs/product" } },
+    "cases": { "type": "array", "items": { "$ref": "case.schema.json" } }
+  },
+  "$defs": {
+    "product": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "manufacturer", "version", "identifiers", "created_at", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "manufacturer": { "type": ["string", "null"] },
+        "version": { "type": ["string", "null"] },
+        "identifiers": { "type": "array", "items": { "type": "string" } },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

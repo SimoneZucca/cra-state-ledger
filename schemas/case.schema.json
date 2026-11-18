@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cra-state-ledger.local/schemas/case.schema.json",
+  "title": "CRA State Ledger Incident Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "product_id", "case_type", "title", "description",
+    "detected_at", "aware_at", "reportability", "assessed_at",
+    "assessed_by", "assessment_reason", "corrective_measure_available_at",
+    "early_warning_submitted_at", "notification_submitted_at",
+    "final_report_submitted_at", "evidence_refs", "status", "resolved_at",
+    "resolution_notes", "created_at", "updated_at", "events"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "product_id": { "type": "string", "minLength": 1 },
+    "case_type": { "type": "string", "enum": ["actively-exploited-vulnerability", "severe-incident"] },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "detected_at": { "type": "string", "format": "date-time" },
+    "aware_at": { "type": "string", "format": "date-time" },
+    "reportability": { "type": "string", "enum": ["not-assessed", "reportable", "not-reportable"] },
+    "assessed_at": { "type": ["string", "null"], "format": "date-time" },
+    "assessed_by": { "type": ["string", "null"] },
+    "assessment_reason": { "type": ["string", "null"] },
+    "corrective_measure_available_at": { "type": ["string", "null"], "format": "date-time" },
+    "early_warning_submitted_at": { "type": ["string", "null"], "format": "date-time" },
+    "notification_submitted_at": { "type": ["string", "null"], "format": "date-time" },
+    "final_report_submitted_at": { "type": ["string", "null"], "format": "date-time" },
+    "evidence_refs": { "type": "array", "items": { "$ref": "#/$defs/evidenceReference" } },
+    "status": { "type": "string", "enum": ["open", "resolved"] },
+    "resolved_at": { "type": ["string", "null"], "format": "date-time" },
+    "resolution_notes": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/caseEvent" } }
+  },
+  "$defs": {
+    "evidenceReference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "description", "reference", "added_at", "added_by"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "reference": { "type": "string", "minLength": 1 },
+        "added_at": { "type": "string", "format": "date-time" },
+        "added_by": { "type": ["string", "null"] }
+      }
+    },
+    "caseEvent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "event_type", "occurred_at", "actor", "details"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "event_type": { "type": "string", "minLength": 1 },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "actor": { "type": "string", "minLength": 1 },
+        "details": { "type": "object" }
+      }
+    }
+  }
+}
