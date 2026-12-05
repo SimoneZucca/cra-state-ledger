@@ -3,8 +3,13 @@ from datetime import datetime, timezone
 import pytest
 
 from cra_state_ledger.domain import (
-    CaseType, IncidentCase, LedgerError, Reportability,
-    make_case, make_product, parse_datetime,
+    CaseType,
+    IncidentCase,
+    LedgerError,
+    Reportability,
+    make_case,
+    make_product,
+    parse_datetime,
 )
 
 
