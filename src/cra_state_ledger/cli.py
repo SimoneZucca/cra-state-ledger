@@ -12,9 +12,18 @@ from typing import Sequence
 
 from .deadlines import compute_deadlines, missing_deadline_inputs
 from .domain import (
-    CaseStatus, CaseType, EvidenceReference, IncidentCase, LedgerError,
-    Reportability, make_case, make_event, make_product, new_id,
-    parse_datetime, utc_now,
+    CaseStatus,
+    CaseType,
+    EvidenceReference,
+    IncidentCase,
+    LedgerError,
+    Reportability,
+    make_case,
+    make_event,
+    make_product,
+    new_id,
+    parse_datetime,
+    utc_now,
 )
 from .store import LedgerStore, StoreError
 
